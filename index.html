@@ -51,10 +51,49 @@ body.c-hover #cursor .dot{background:#8B0000;width:8px;height:8px;opacity:1}
 .hamburger.open span:nth-child(3){transform:translateY(-9px) rotate(-45deg)}
 
 /* Fullscreen Menu */
-#menu{position:fixed;inset:0;z-index:9998;background:rgba(0,0,0,.97);backdrop-filter:blur(30px);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:.5s}
+#menu{
+position:fixed;
+inset:0;
+z-index:9998;
+background:rgba(0,0,0,.97);
+backdrop-filter:blur(30px);
+display:flex;
+align-items:center;
+justify-content:center;
+opacity:0;
+visibility:hidden;
+transition:.5s;
+overflow-x:hidden;
+}
 #menu.open{opacity:1;visibility:visible}
-#menu a{display:block;font-family:Georgia,serif;font-size:clamp(1.8rem,4vw,3.5rem);padding:.4rem 0;color:#fff;opacity:0;transform:translateX(-40px);transition:.5s}
-#menu.open a{opacity:1;transform:none}
+#menu a{
+    display:block;
+    width:100%;
+    max-width:100%;
+    text-align:center;
+    font-family:Georgia,serif;
+    font-size:clamp(1.8rem,4vw,3.5rem);
+    padding:.4rem 0;
+    color:#fff;
+    opacity:0;
+    transform:translateX(-40px);
+    transition:.5s;
+}
+
+/* ADD THESE LINES */
+#menu{
+    padding:0 2rem;
+}
+
+#menu a{
+    white-space:normal;
+    overflow-wrap:break-word;
+}
+
+#menu.open a{
+    opacity:1;
+    transform:none;
+}
 #menu a:hover{color:#D4AF37}
 #menu .num{font-family:monospace;font-size:.8rem;opacity:.4;margin-right:1.5rem;letter-spacing:.1em}
 #menu a:nth-child(1){transition-delay:.05s}
